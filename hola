@@ -23,7 +23,7 @@ impl Cadena {
         }
     }
 
-    // --- FUNCIÓN QUE DEVUELVE UNA NUEVA VARIABLE MODIFICADA ---
+  
     fn obtener_ordenada(&self) -> Cadena {
         // Creamos una copia exacta del objeto actual
         let mut nueva_cadena = *self; 
@@ -64,8 +64,7 @@ fn leer_linea() -> String {
 fn main() {
     let mut original = Cadena::new();
 
-    print!("Introduce texto: ");
-    io::stdout().flush().unwrap();
+    println!("Introduce texto: ");
     let entrada = leer_linea();
 
     for ch in entrada.chars() {
