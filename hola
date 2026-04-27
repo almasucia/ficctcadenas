@@ -23,29 +23,34 @@ impl Cadena {
         }
     }
 
-  
-    fn obtener_ordenada(&self) -> Cadena {
-        // Creamos una copia exacta del objeto actual
-        let mut nueva_cadena = *self; 
+    // --- FUNCIÓN QUE DEVUELVE UNA NUEVA VARIABLE MODIFICADA ---
+fn obtener_ordenada(&self) -> Cadena {
+    let mut nueva_cadena = *self;
+    if nueva_cadena.longitud < 2 {
+        return nueva_cadena;
+    }
 
-        if nueva_cadena.longitud < 2 {
-            return nueva_cadena;
-        }
+    let mut intercambiado = true;
 
-        // Ordenamos la copia (Burbuja)
-        for i in 0..nueva_cadena.longitud {
-            for j in 0..nueva_cadena.longitud - 1 - i {
-                if nueva_cadena.caracteres[j] > nueva_cadena.caracteres[j + 1] {
-                    let temp = nueva_cadena.caracteres[j];
-                    nueva_cadena.caracteres[j] = nueva_cadena.caracteres[j + 1];
-                    nueva_cadena.caracteres[j + 1] = temp;
-                }
+    // El while se repite hasta que el for interno no haga ningún cambio
+    while intercambiado {
+        intercambiado = false;
+
+        // Analizamos de dos en dos (j y j+1)
+        for j in 0..nueva_cadena.longitud - 1 {
+            if nueva_cadena.caracteres[j] > nueva_cadena.caracteres[j + 1] {
+                // Intercambio
+                let temp = nueva_cadena.caracteres[j];
+                nueva_cadena.caracteres[j] = nueva_cadena.caracteres[j + 1];
+                nueva_cadena.caracteres[j + 1] = temp;
+
+                // Si hubo un intercambio, marcamos que falta otra pasada
+                intercambiado = true;
             }
         }
-
-        // Devolvemos el nuevo objeto ya modificado
-        nueva_cadena
     }
+    nueva_cadena
+}
 
     fn mostrar(&self) {
         for i in 0..self.longitud {
@@ -64,7 +69,8 @@ fn leer_linea() -> String {
 fn main() {
     let mut original = Cadena::new();
 
-    println!("Introduce texto: ");
+    print!("Introduce texto: ");
+    io::stdout().flush().unwrap();
     let entrada = leer_linea();
 
     for ch in entrada.chars() {
