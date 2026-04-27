@@ -1,0 +1,83 @@
+use std::io::{self, Write};
+
+const N: usize = 100;
+
+#[derive(Copy, Clone)]
+struct Cadena {
+    longitud: usize,
+    caracteres: [char; N],
+}
+
+impl Cadena {
+    fn new() -> Cadena {
+        Cadena {
+            longitud: 0,
+            caracteres: ['\0'; N],
+        }
+    }
+
+    fn add_char(&mut self, c: char) {
+        if self.longitud < N {
+            self.caracteres[self.longitud] = c;
+            self.longitud += 1;
+        }
+    }
+
+    // --- FUNCIÓN QUE DEVUELVE UNA NUEVA VARIABLE MODIFICADA ---
+    fn obtener_ordenada(&self) -> Cadena {
+        // Creamos una copia exacta del objeto actual
+        let mut nueva_cadena = *self; 
+
+        if nueva_cadena.longitud < 2 {
+            return nueva_cadena;
+        }
+
+        // Ordenamos la copia (Burbuja)
+        for i in 0..nueva_cadena.longitud {
+            for j in 0..nueva_cadena.longitud - 1 - i {
+                if nueva_cadena.caracteres[j] > nueva_cadena.caracteres[j + 1] {
+                    let temp = nueva_cadena.caracteres[j];
+                    nueva_cadena.caracteres[j] = nueva_cadena.caracteres[j + 1];
+                    nueva_cadena.caracteres[j + 1] = temp;
+                }
+            }
+        }
+
+        // Devolvemos el nuevo objeto ya modificado
+        nueva_cadena
+    }
+
+    fn mostrar(&self) {
+        for i in 0..self.longitud {
+            print!("{}", self.caracteres[i]);
+        }
+        println!();
+    }
+}
+
+fn leer_linea() -> String {
+    let mut entrada = String::new();
+    io::stdin().read_line(&mut entrada).expect("Error al leer");
+    entrada.trim().to_string()
+}
+
+fn main() {
+    let mut original = Cadena::new();
+
+    print!("Introduce texto: ");
+    io::stdout().flush().unwrap();
+    let entrada = leer_linea();
+
+    for ch in entrada.chars() {
+        original.add_char(ch);
+    }
+
+    // Guardamos el resultado en una nueva variable
+    let ordenada = original.obtener_ordenada();
+
+    print!("Original: ");
+    original.mostrar();
+
+    print!("Ordenada: ");
+    ordenada.mostrar();
+}
